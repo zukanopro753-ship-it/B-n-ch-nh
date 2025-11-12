@@ -1,0 +1,235 @@
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body, html {
+  height: 100%;
+  background: #000;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* Rainbow animations */
+@keyframes rainbow {
+  0%{color:#ff0000;}
+  14%{color:#ffa500;}
+  28%{color:#ffff00;}
+  42%{color:#008000;}
+  57%{color:#0000ff;}
+  71%{color:#4b0082;}
+  85%{color:#ee82ee;}
+  100%{color:#ff0000;}
+}
+
+@keyframes rainbow-bg {
+  0%{background-color:#ff0000;}
+  14%{background-color:#ffa500;}
+  28%{background-color:#ffff00;}
+  42%{background-color:#008000;}
+  57%{background-color:#0000ff;}
+  71%{background-color:#4b0082;}
+  85%{background-color:#ee82ee;}
+  100%{background-color:#ff0000;}
+}
+
+.blink {
+  animation: rainbow 3s linear infinite;
+}
+
+.rainbow-bg {
+  animation: rainbow-bg 8s linear infinite;
+}
+
+.rainbow-text {
+  animation: rainbow 4s linear infinite;
+}
+
+.blink-border {
+  border: 3px solid;
+  border-image-slice: 1;
+  border-image-source: linear-gradient(45deg, red, orange, yellow, green, blue, indigo, violet);
+  animation: rainbow-bg 4s linear infinite;
+  padding: 10px;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+.container {
+  max-width: 480px;
+  margin: 20px auto;
+  padding: 20px;
+  background: rgba(20, 20, 20, 0.9);
+  border-radius: 15px;
+  box-shadow: 0 0 20px #33ccff;
+  position: relative;
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 2rem;
+}
+
+.avatar {
+  display: block;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin: 0 auto 15px auto;
+  border: 3px solid white;
+}
+
+.input-container {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 12px 15px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  color: black;
+  font-weight: bold;
+}
+
+input[type="text"]::placeholder {
+  color: #555;
+  font-weight: normal;
+}
+
+.btn {
+  background: #33ccff;
+  border: none;
+  color: black;
+  font-weight: bold;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  user-select: none;
+  box-shadow: 0 0 10px #33ccff;
+}
+
+.btn:hover {
+  background: #00aaff;
+  color: white;
+}
+
+.btn.logout {
+  background: #ff3333;
+  color: white;
+  margin-top: 10px;
+  box-shadow: 0 0 10px #ff4444;
+}
+
+.section {
+  margin-bottom: 20px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.status-online {
+  color: #0f0;
+  font-weight: bold;
+}
+
+.status-offline {
+  color: #f00;
+  font-weight: bold;
+}
+
+.func-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.func-list label {
+  background: #111;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.func-list input[type="checkbox"] {
+  transform: scale(1.3);
+  cursor: pointer;
+}
+
+.func-list label:hover {
+  background: #222;
+}
+
+.freefire-btn {
+  width: 100%;
+  background: #ffcc00;
+  color: black;
+  font-weight: 900;
+  font-size: 1.1rem;
+  box-shadow: 0 0 15px #ffcc00;
+}
+
+.freefire-btn:hover {
+  background: #ffaa00;
+}
+
+.log {
+  background: #111;
+  height: 120px;
+  overflow-y: auto;
+  padding: 10px;
+  font-size: 0.9rem;
+  font-family: monospace;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  white-space: pre-wrap;
+}
+
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #222;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 25px;
+  font-weight: bold;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 9999;
+}
+
+.toast.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Input nhấp nháy */
+.blink-border input[type="text"] {
+  animation: rainbow-bg 3s linear infinite;
+}
+
+/* Nút nhấp nháy */
+.blink {
+  animation: rainbow 3s linear infinite;
+}
